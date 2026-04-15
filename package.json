@@ -1,0 +1,24 @@
+{
+  "name": "jhunt",
+  "version": "1.0.0",
+  "description": "A Node CLI for tracking job postings, contacts and appliactions ",
+  "keywords": [
+    "cli",
+    "job-search"
+  ],
+  "homepage": "https://github.com/khalidwilliams/jhunt#readme",
+  "bugs": {
+    "url": "https://github.com/khalidwilliams/jhunt/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khalidwilliams/jhunt.git"
+  },
+  "license": "MIT",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
