@@ -6,6 +6,9 @@
     "cli",
     "job-search"
   ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "homepage": "https://github.com/khalidwilliams/jhunt#readme",
   "bugs": {
     "url": "https://github.com/khalidwilliams/jhunt/issues"
@@ -16,9 +19,13 @@
   },
   "license": "MIT",
   "author": "",
-  "type": "commonjs",
-  "main": "index.js",
+  "type": "module",
+  "main": "index.ts",
   "scripts": {
+    "dev": "tsx index.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "tsx": "^4.21.0"
   }
 }
