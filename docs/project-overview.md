@@ -1,5 +1,33 @@
 # Project Overview
 
+## Project Structure
+
+```
+src/
+├── commands/          # CLI command handlers (add, list, update, etc.)
+├── db/
+│   ├── index.ts      # DB connection and initialization
+│   └── migrations/   # Schema migrations
+├── entities/           # Domain entities (Job, Company, Contact)
+├── services/         # Business logic layer
+└── utils/            # Helper functions
+
+index.ts              # Entry point (CLI router)
+```
+
+## Commands
+
+The CLI commands follow a similar structure:
+`jhunt [action] [entity] <flags / arguments>`
+
+Valid actions are:
+
+- add
+- list
+- update
+- complete
+- delete
+
 ## Jobs to be Done
 
 - As a user, I want to add a new job posting to a list to apply
