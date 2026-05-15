@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 
-import { initializeDatabase } from './src/db/index.js';
-import { addCommand, listCommand, updateCommand, deleteCommand } from './src/commands/index.js';
+import { initializeDatabase } from "./src/db/index.ts";
+import {
+  addCommand,
+  listCommand,
+  updateCommand,
+  deleteCommand,
+} from "./src/commands/index.ts";
 
 async function main(): Promise<void> {
   const [action, ...args] = process.argv.slice(2);
@@ -13,19 +18,19 @@ async function main(): Promise<void> {
 
   try {
     switch (action) {
-      case 'add':
+      case "add":
         await addCommand(args);
         break;
-      case 'list':
+      case "list":
         await listCommand(args);
         break;
-      case 'update':
+      case "update":
         await updateCommand(args);
         break;
-      case 'delete':
+      case "delete":
         await deleteCommand(args);
         break;
-      case 'help':
+      case "help":
         printUsage();
         break;
       default:
@@ -33,7 +38,7 @@ async function main(): Promise<void> {
         printUsage();
     }
   } catch (error) {
-    console.error('Error:', error instanceof Error ? error.message : error);
+    console.error("Error:", error instanceof Error ? error.message : error);
     process.exit(1);
   }
 }
@@ -69,3 +74,4 @@ For more info, run: jhunt <action> help
 
 initializeDatabase();
 main();
+

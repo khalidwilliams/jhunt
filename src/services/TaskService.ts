@@ -1,5 +1,5 @@
-import { db } from '../db/index.js';
-import { Task, CreateTaskInput, UpdateTaskInput, TaskStatus } from '../entities/Task.js';
+import { db } from '../db/index.ts';
+import { Task, CreateTaskInput, UpdateTaskInput, TaskStatus } from '../entities/Task.ts';
 
 export class TaskService {
   create(input: CreateTaskInput): Task {

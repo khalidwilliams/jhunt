@@ -1,5 +1,5 @@
-import { db } from '../db/index.js';
-import { Company, CreateCompanyInput, UpdateCompanyInput } from '../entities/Company.js';
+import { db } from '../db/index.ts';
+import { Company, CreateCompanyInput, UpdateCompanyInput } from '../entities/Company.ts';
 
 export class CompanyService {
   create(input: CreateCompanyInput): Company {

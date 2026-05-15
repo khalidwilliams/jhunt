@@ -1,4 +1,4 @@
-import { companyService, jobPostingService, contactService, taskService } from '../services/index.js';
+import { companyService, jobPostingService, contactService, taskService } from '../services/index.ts';
 
 export async function listCommand(args: string[]): Promise<void> {
   const [entity, ...filters] = args;

@@ -1,4 +1,4 @@
-import { companyService, jobPostingService, contactService, taskService } from '../services/index.js';
+import { companyService, jobPostingService, contactService, taskService } from '../services/index.ts';
 
 export async function deleteCommand(args: string[]): Promise<void> {
   const [entity, ...rest] = args;

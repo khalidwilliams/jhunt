@@ -1,5 +1,5 @@
-import { db } from '../db/index.js';
-import { JobPosting, CreateJobPostingInput, UpdateJobPostingInput, JobStatus } from '../entities/JobPosting.js';
+import { db } from '../db/index.ts';
+import { JobPosting, CreateJobPostingInput, UpdateJobPostingInput, JobStatus } from '../entities/JobPosting.ts';
 
 export class JobPostingService {
   create(input: CreateJobPostingInput): JobPosting {

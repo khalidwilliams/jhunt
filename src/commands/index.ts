@@ -1,4 +1,5 @@
-export { addCommand } from './add.js';
-export { listCommand } from './list.js';
-export { updateCommand } from './update.js';
-export { deleteCommand } from './delete.js';
+export { addCommand } from "./add.ts";
+export { listCommand } from "./list.ts";
+export { updateCommand } from "./update.ts";
+export { deleteCommand } from "./delete.ts";
+

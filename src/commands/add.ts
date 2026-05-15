@@ -3,7 +3,7 @@ import {
   jobPostingService,
   contactService,
   taskService,
-} from "../services/index.js";
+} from "../services/index.ts";
 
 export async function addCommand(args: string[]): Promise<void> {
   const [entity, ...rest] = args;

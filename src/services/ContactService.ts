@@ -1,5 +1,5 @@
-import { db } from '../db/index.js';
-import { Contact, CreateContactInput, UpdateContactInput } from '../entities/Contact.js';
+import { db } from '../db/index.ts';
+import { Contact, CreateContactInput, UpdateContactInput } from '../entities/Contact.ts';
 
 export class ContactService {
   create(input: CreateContactInput): Contact {
