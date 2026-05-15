@@ -18,3 +18,4 @@ export interface UpdateCompanyInput {
   website?: string;
   notes?: string;
 }
+

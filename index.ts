@@ -22,6 +22,7 @@ async function main(): Promise<void> {
         await addCommand(args);
         break;
       case "list":
+        console.log("Listing");
         await listCommand(args);
         break;
       case "update":
@@ -74,4 +75,3 @@ For more info, run: jhunt <action> help
 
 initializeDatabase();
 main();
-

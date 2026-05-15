@@ -1,5 +1,9 @@
-import { db } from '../db/index.ts';
-import { Company, CreateCompanyInput, UpdateCompanyInput } from '../entities/Company.ts';
+import { db } from "../db/index.ts";
+import {
+  Company,
+  CreateCompanyInput,
+  UpdateCompanyInput,
+} from "../entities/Company.ts";
 
 export class CompanyService {
   create(input: CreateCompanyInput): Company {
@@ -16,12 +20,12 @@ export class CompanyService {
   }
 
   getById(id: number): Company | undefined {
-    const stmt = db.prepare('SELECT * FROM companies WHERE id = ?');
+    const stmt = db.prepare("SELECT * FROM companies WHERE id = ?");
     return stmt.get(id) as Company | undefined;
   }
 
   getAll(): Company[] {
-    const stmt = db.prepare('SELECT * FROM companies ORDER BY created_at DESC');
+    const stmt = db.prepare("SELECT * FROM companies ORDER BY created_at DESC");
     return stmt.all() as Company[];
   }
 
@@ -30,15 +34,15 @@ export class CompanyService {
     const values: Record<string, unknown> = { id };
 
     if (input.name !== undefined) {
-      fields.push('name = @name');
+      fields.push("name = @name");
       values.name = input.name;
     }
     if (input.website !== undefined) {
-      fields.push('website = @website');
+      fields.push("website = @website");
       values.website = input.website;
     }
     if (input.notes !== undefined) {
-      fields.push('notes = @notes');
+      fields.push("notes = @notes");
       values.notes = input.notes;
     }
 
@@ -46,17 +50,20 @@ export class CompanyService {
       return this.getById(id);
     }
 
-    fields.push('updated_at = CURRENT_TIMESTAMP');
-    const stmt = db.prepare(`UPDATE companies SET ${fields.join(', ')} WHERE id = @id`);
+    fields.push("updated_at = CURRENT_TIMESTAMP");
+    const stmt = db.prepare(
+      `UPDATE companies SET ${fields.join(", ")} WHERE id = @id`,
+    );
     stmt.run(values);
     return this.getById(id);
   }
 
   delete(id: number): boolean {
-    const stmt = db.prepare('DELETE FROM companies WHERE id = ?');
+    const stmt = db.prepare("DELETE FROM companies WHERE id = ?");
     const result = stmt.run(id);
     return result.changes > 0;
   }
 }
 
 export const companyService = new CompanyService();
+
