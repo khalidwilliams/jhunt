@@ -35,13 +35,15 @@ export function runMigrations(db: Database.Database): void {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
       company_id INTEGER,
+      job_id INTEGER,
       email TEXT,
       phone TEXT,
       linkedin TEXT,
       notes TEXT,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-      FOREIGN KEY (company_id) REFERENCES companies(id)
+      FOREIGN KEY (company_id) REFERENCES companies(id),
+      FOREIGN KEY (job_id) REFERENCES job_postings(id)
     );
 
     CREATE TABLE IF NOT EXISTS tasks (
