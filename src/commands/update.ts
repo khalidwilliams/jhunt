@@ -114,6 +114,9 @@ function updateContact(args: string[]): void {
     } else if (args[i] === '--company-id' && args[i + 1]) {
       input.company_id = parseInt(args[i + 1], 10);
       i++;
+    } else if (args[i] === '--job-id' && args[i + 1]) {
+      input.job_id = parseInt(args[i + 1], 10);
+      i++;
     } else if (args[i] === '--email' && args[i + 1]) {
       input.email = args[i + 1];
       i++;
