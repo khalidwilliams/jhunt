@@ -1,4 +1,4 @@
-# jhunt
+# job-hunt
 
 CLI for tracking and managing leads during a job hunt
 
@@ -11,6 +11,14 @@ npm install
 ```
 
 ## Running
+
+Run the CLI globally by running `npm link`
+
+```bash
+npm link
+
+jh list jobs
+```
 
 Run the CLI using the development script:
 
@@ -26,7 +34,7 @@ tsx index.ts <command>
 
 ## Usage
 
-The CLI follows the pattern: `jhunt [action] [entity] <flags>`
+The CLI follows the pattern: `jh [action] [entity] <flags>`
 
 ### Actions
 
