@@ -6,7 +6,9 @@
     "cli",
     "job-search"
   ],
-  "bin": "./index.ts",
+  "bin": {
+    "jh": "./bin/jh"
+  },
   "engines": {
     "node": ">=24.0.0"
   },
