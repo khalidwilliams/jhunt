@@ -99,6 +99,9 @@ async function addContact(args: string[]): Promise<void> {
     } else if (args[i] === "--company-id" && args[i + 1]) {
       input.company_id = parseInt(args[i + 1], 10);
       i++;
+    } else if (args[i] === "--job-id" && args[i + 1]) {
+      input.job_id = parseInt(args[i + 1], 10);
+      i++;
     } else if (args[i] === "--email" && args[i + 1]) {
       input.email = args[i + 1];
       i++;
@@ -116,6 +119,11 @@ async function addContact(args: string[]): Promise<void> {
 
   if (!input.name) {
     console.log("Error: --name is required");
+    return;
+  }
+
+  if (!input.company_id && !input.job_id) {
+    console.log("Error: --company-id or --job-id is required");
     return;
   }
 
