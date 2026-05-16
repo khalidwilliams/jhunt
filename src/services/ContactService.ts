@@ -4,12 +4,13 @@ import { Contact, CreateContactInput, UpdateContactInput } from '../entities/Con
 export class ContactService {
   create(input: CreateContactInput): Contact {
     const stmt = db.prepare(`
-      INSERT INTO contacts (name, company_id, email, phone, linkedin, notes)
-      VALUES (@name, @company_id, @email, @phone, @linkedin, @notes)
+      INSERT INTO contacts (name, company_id, job_id, email, phone, linkedin, notes)
+      VALUES (@name, @company_id, @job_id, @email, @phone, @linkedin, @notes)
     `);
     const result = stmt.run({
       name: input.name,
       company_id: input.company_id || null,
+      job_id: input.job_id || null,
       email: input.email || null,
       phone: input.phone || null,
       linkedin: input.linkedin || null,
@@ -25,9 +26,10 @@ export class ContactService {
 
   getAll(): Contact[] {
     const stmt = db.prepare(`
-      SELECT c.*, co.name as company_name
+      SELECT c.*, co.name as company_name, j.title as job_title
       FROM contacts c
       LEFT JOIN companies co ON c.company_id = co.id
+      LEFT JOIN job_postings j ON c.job_id = j.id
       ORDER BY c.created_at DESC
     `);
     return stmt.all() as Contact[];
@@ -49,6 +51,10 @@ export class ContactService {
     if (input.company_id !== undefined) {
       fields.push('company_id = @company_id');
       values.company_id = input.company_id;
+    }
+    if (input.job_id !== undefined) {
+      fields.push('job_id = @job_id');
+      values.job_id = input.job_id;
     }
     if (input.email !== undefined) {
       fields.push('email = @email');
