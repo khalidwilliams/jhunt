@@ -1,5 +1,5 @@
-export type TaskType = 'APPLICATION' | 'INTERVIEW' | 'NETWORKING';
-export type TaskStatus = 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED';
+export type TaskType = "APPLICATION" | "INTERVIEW" | "NETWORKING" | "RESEARCH";
+export type TaskStatus = "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED";
 
 export interface Task {
   id?: number;
@@ -36,3 +36,4 @@ export interface UpdateTaskInput {
   contact_id?: number;
   interview_date?: string;
 }
+

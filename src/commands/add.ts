@@ -28,7 +28,7 @@ export async function addCommand(args: string[]): Promise<void> {
 }
 
 async function addCompany(args: string[]): Promise<void> {
-  const input: { name?: string; website?: string; notes?: string } = {};
+  const input: { name: string; website?: string; notes?: string } = {};
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--name" && args[i + 1]) {
@@ -162,4 +162,3 @@ async function addTask(args: string[]): Promise<void> {
   const task = taskService.create(input);
   console.log(`Added task: ${task.name} (ID: ${task.id})`);
 }
-
