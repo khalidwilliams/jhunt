@@ -55,12 +55,11 @@ The CLI follows the pattern: `jh [action] [entity] <flags>`
 
 ```bash
 # List all jobs
-npm run dev -- list job
+jh list job
 
 # Add a new company
-npm run dev -- add company --name "Acme Corp" --website "https://acme.com"
+jh add company --name "Acme Corp" --website "https://acme.com"
 
 # Update job status
-npm run dev -- update job 1 --status INTERVIEWING
+jh update job 1 --status INTERVIEWING
 ```
-
