@@ -2,6 +2,7 @@ export interface Contact {
   id?: number;
   name: string;
   company_id?: number;
+  job_id?: number;
   email?: string;
   phone?: string;
   linkedin?: string;
@@ -13,6 +14,7 @@ export interface Contact {
 export interface CreateContactInput {
   name: string;
   company_id?: number;
+  job_id?: number;
   email?: string;
   phone?: string;
   linkedin?: string;
@@ -22,6 +24,7 @@ export interface CreateContactInput {
 export interface UpdateContactInput {
   name?: string;
   company_id?: number;
+  job_id?: number;
   email?: string;
   phone?: string;
   linkedin?: string;
